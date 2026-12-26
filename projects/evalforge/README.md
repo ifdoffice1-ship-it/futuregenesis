@@ -1,6 +1,6 @@
 # EvalForge — AI Evaluation & Safety Lab
 
-EvalForge is a local-first, human-in-the-loop workspace for building AI test cases, reviewing model responses against a consistent rubric, tracking quality scores, and exporting evaluation datasets.
+EvalForge is a local-first AI evaluation workspace. It combines reusable test cases, human-reviewed scoring, an optional OpenAI Responses API connection for generating test outputs and suggesting rubric scores, dashboards, and portable dataset exports.
 
 **Live demo:** Enable GitHub Pages for the parent `futuregenesis` repository, then visit `/projects/evalforge/`.
 
@@ -16,7 +16,7 @@ A model response can sound confident and still be incorrect, ignore instructions
 - **Critical failure flag** — explicitly mark a severe failure; it forces the overall score to zero.
 - **Results dashboard** — see evaluation count, average score, pass rate, recent scores, and review history.
 - **Portable exports** — export review records as JSONL or CSV.
-- **Local-first privacy** — data stays in browser localStorage. No server, account, API key, or external AI request is used.
+- **OpenAI-powered test runs** — optionally generate a model response from a test prompt using a server-side OpenAI API key.\n- **AI-assisted grading** — request structured rubric suggestions with the Responses API; every score remains editable and should be reviewed by a human.\n- **Local-first privacy** — test cases and review history stay in browser localStorage. The API key stays in the local Node server environment and is never sent to browser JavaScript.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ No build tools or package installation required.
 
 Each of the four dimensions is rated from 1 to 5. The overall score is the average rating divided by five and multiplied by 100, rounded to the nearest integer. A critical failure overrides the score to zero. A score of 80 or higher is labelled PASS.
 
-These are human-entered scores. EvalForge does not independently verify factual accuracy, detect unsafe content, or call a model. The rubric is a structured review aid, not a guarantee of model quality or safety.
+Scores may be entered manually or suggested by an AI evaluator. An AI score is not ground truth: models can miss errors, reflect bias, or grade their own outputs generously. A human should review the response, evidence, and rubric before saving. EvalForge does not guarantee factual accuracy or safety.
 
 ## Data and privacy
 
