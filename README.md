@@ -9,7 +9,7 @@ A responsive, terminal-inspired portfolio and a small collection of browser-base
 | **FocusFlow** | Pomodoro focus timer with focus/break modes and session count | [Open folder](projects/focus-timer/) |
 | **Pennywise** | Expense tracker with categories, totals, and browser storage | [Open folder](projects/expense-tracker/) |
 | **TypeSprint** | 30-second typing test with WPM and accuracy scoring | [Open folder](projects/typing-speed/) |
-| **EvalForge** | Local-first AI evaluation lab with reusable test cases, human-scored quality reviews, dashboards, and JSONL/CSV exports | [Open folder](projects/evalforge/) |
+| **EvalForge** | AI evaluation lab with reusable test cases, OpenAI-powered generation and grading suggestions, dashboards, and JSONL/CSV exports | [Open folder](projects/evalforge/) |
 | **Portfolio** | Responsive personal portfolio with terminal-inspired design | [Open homepage](index.html) |
 
 ## Run a project locally
