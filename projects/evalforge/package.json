@@ -1,0 +1,13 @@
+{
+  "name": "evalforge",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first AI evaluation lab with optional OpenAI-powered generation and grading.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}
