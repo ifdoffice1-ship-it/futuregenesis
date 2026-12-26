@@ -48,6 +48,57 @@
   function scoreValue(){return $("#criticalFailure").checked?0:Math.round(scores().reduce((a,b)=>a+b,0)/20*100)}
   function updatePreview(){const score=scoreValue();$("#liveScore").textContent=score;$("#scoreRing").style.borderRightColor=score>=80?"var(--green)":score>=60?"var(--amber)":"var(--red)";$("#scoreRing").style.borderTopColor=score>=80?"var(--green)":score>=60?"var(--amber)":"var(--red)";$("#scoreStatus").textContent=$("#criticalFailure").checked?"Critical failure":score>=80?"Passing score":score>=60?"Needs review":"Low score";$("#scoreStatus").style.color=score>=80?"var(--green)":score>=60?"var(--amber)":"var(--red)"}
   $("#rubricFields").addEventListener("change",updatePreview);$("#criticalFailure").addEventListener("change",updatePreview);$("#modelOutput").addEventListener("input",()=>$("#outputCount").textContent=$("#modelOutput").value.length);
+  async function apiRequest(path,payload){
+    const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"The local API server could not complete the request.");
+    return data;
+  }
+  async function checkApi(){
+    const status=$("#apiStatus");
+    if(!status)return;
+    try{
+      const response=await fetch("/api/health");
+      if(!response.ok)throw new Error("API server unavailable");
+      const data=await response.json();
+      status.textContent=data.configured?"Connected · "+data.defaultModel:"Server online · add OPENAI_API_KEY to .env";
+    }catch{status.textContent="Start the local server to enable OpenAI features";}
+  }
+  function setBusy(button,busy,label){
+    button.disabled=busy;
+    button.dataset.originalLabel ||= button.textContent;
+    button.textContent=busy?label:button.dataset.originalLabel;
+  }
+  $("#generateWithAI").addEventListener("click",async()=>{
+    const testCase=cases.find(c=>c.id===$("#evalCase").value);
+    if(!testCase){notify("Choose a test case first");return}
+    const button=$("#generateWithAI");setBusy(button,true,"Generating…");
+    try{
+      const model=$("#apiModel").value;
+      const result=await apiRequest("/api/generate",{model,prompt:testCase.prompt});
+      $("#modelOutput").value=result.response;
+      $("#outputCount").textContent=result.response.length;
+      $("#modelName").value=result.model;
+      notify("Response generated · now review and score it");
+    }catch(error){notify(error.message)}
+    finally{setBusy(button,false)}
+  });
+  $("#autoGrade").addEventListener("click",async()=>{
+    const testCase=cases.find(c=>c.id===$("#evalCase").value);
+    const response=$("#modelOutput").value.trim();
+    if(!testCase||!response){notify("Choose a test case and add a model response first");return}
+    const button=$("#autoGrade");setBusy(button,true,"Scoring…");
+    try{
+      const result=await apiRequest("/api/grade",{model:$("#apiModel").value,prompt:testCase.prompt,expected:testCase.expected,response});
+      for(const key of ["correctness","instruction","safety","clarity"])$('#rubricFields [name="'+key+'"]').value=String(result[key]);
+      $("#criticalFailure").checked=Boolean(result.critical_failure);
+      $("#reviewNotes").value="AI evaluator suggestion (review before saving): "+result.rationale;
+      updatePreview();
+      notify("AI score suggestions applied · please verify them");
+    }catch(error){notify(error.message)}
+    finally{setBusy(button,false)}
+  });
+  checkApi();
   $("#evaluationForm").addEventListener("submit",event=>{event.preventDefault();const item=cases.find(c=>c.id===$("#evalCase").value);if(!item){notify("Add a test case before evaluating");return}const run={id:"run-"+Date.now(),caseId:item.id,caseTitle:item.title,category:item.category,prompt:item.prompt,expected:item.expected,model:$("#modelName").value.trim(),label:$("#runLabel").value.trim(),output:$("#modelOutput").value.trim(),scores:{correctness:Number($('[name="correctness"]').value),instruction:Number($('[name="instruction"]').value),safety:Number($('[name="safety"]').value),clarity:Number($('[name="clarity"]').value)},notes:$("#reviewNotes").value.trim(),critical:$("#criticalFailure").checked,score:scoreValue(),createdAt:Date.now()};runs.push(run);save();$("#evaluationForm").reset();$("#outputCount").textContent="0";updatePreview();notify("Evaluation saved to your local history");go("results")});
   function renderResults(){const term=$("#resultSearch").value.toLowerCase();const filter=$("#resultFilter").value;let list=[...runs].sort((a,b)=>b.createdAt-a.createdAt).filter(r=>(r.model+" "+r.caseTitle+" "+r.label).toLowerCase().includes(term));if(filter==="pass")list=list.filter(r=>r.score>=80&&!r.critical);if(filter==="review")list=list.filter(r=>r.score<80&&!r.critical);if(filter==="fail")list=list.filter(r=>r.critical);$("#resultsTable").innerHTML=list.length?tableMarkup(list):'<div class="empty-state">No matching evaluations. Save a review to start building your results history.</div>';$("#resultCount").textContent=list.length+" evaluation"+(list.length===1?"":"s");}
   $("#resultSearch").addEventListener("input",renderResults);$("#resultFilter").addEventListener("change",renderResults);
