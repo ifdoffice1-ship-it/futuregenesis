@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="EvalForge is a local-first AI evaluation lab for test cases, response reviews, safety checks, and exportable evaluation datasets.">
+  <title>EvalForge — AI Evaluation Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="EvalForge home"><span class="brand-icon">E</span><span>eval<span>forge</span><small>AI QUALITY WORKSPACE</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="cases"><span>▤</span> Test cases <b id="navCaseCount">0</b></button>
+        <button class="nav-link" data-view="evaluate"><span>⌁</span> Evaluate</button>
+        <button class="nav-link" data-view="results"><span>◷</span> Results</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-dot"></span><div><strong>Local workspace</strong><small>Your data stays in this browser</small></div></div>
+        <a class="sidebar-github" href="https://github.com/ifdoffice1-ship-it/futuregenesis/tree/main/projects/evalforge" target="_blank" rel="noreferrer">View source on GitHub ↗</a>
+        <div class="sidebar-version">EVALFORGE <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="status-pill"><i></i> ALL SYSTEMS LOCAL</span><button class="avatar" title="EvalForge workspace">EF</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><div class="eyebrow">YOUR AI QUALITY WORKSPACE</div><h1>Evaluation overview<span>.</span></h1><p>Turn model outputs into measurable, repeatable quality checks.</p></div><button class="btn btn-primary" data-go="evaluate">＋ New evaluation</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>TEST CASES</span><span class="stat-icon">▤</span></div><strong id="statCases">0</strong><small>Reusable evaluation scenarios</small></article>
+          <article class="stat-card"><div class="stat-top"><span>EVALUATIONS</span><span class="stat-icon">⌁</span></div><strong id="statRuns">0</strong><small>Reviews completed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>AVERAGE SCORE</span><span class="stat-icon">◉</span></div><strong id="statScore">—<em>/ 100</em></strong><small>Across all saved reviews</small></article>
+          <article class="stat-card"><div class="stat-top"><span>PASS RATE</span><span class="stat-icon">✓</span></div><strong id="statPass">—</strong><small>Reviews scoring 80 or higher</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">QUALITY TREND</span><h2>Recent evaluations</h2></div><span class="subtle">Last 7 reviews</span></div><div class="chart" id="trendChart"><div class="empty-state">Run your first evaluation to see your quality trend.</div></div><div class="chart-legend"><span><i></i> Overall score</span><span>Target: 80</span></div></article>
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">QUICK START</span><h2>Build your workflow</h2></div></div><div class="steps"><button data-go="cases"><span>01</span><div><strong>Create test cases</strong><small>Define prompts and expected behavior.</small></div><b>↗</b></button><button data-go="evaluate"><span>02</span><div><strong>Review model outputs</strong><small>Score responses against a rubric.</small></div><b>↗</b></button><button data-go="results"><span>03</span><div><strong>Inspect & export results</strong><small>Track quality and export your dataset.</small></div><b>↗</b></button></div></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">ACTIVITY</span><h2>Recent results</h2></div><button class="text-button" data-go="results">View all ↗</button></div><div id="recentList" class="table-wrap"><div class="empty-state">No evaluations yet. Your saved reviews will appear here.</div></div></article>
+        <div class="disclaimer">EvalForge is an educational evaluation workspace. Scores are human-entered reviews, not an automated guarantee of model quality or safety.</div>
+      </section>
+
+      <section class="view" id="view-cases">
+        <div class="page-heading"><div><div class="eyebrow">EVALUATION DATASET</div><h1>Test cases<span>.</span></h1><p>Build a reusable set of prompts and expected behaviors.</p></div><button class="btn btn-primary" id="newCaseBtn">＋ Add test case</button></div>
+        <div class="toolbar"><label class="search-box">⌕ <input id="caseSearch" placeholder="Search test cases..." type="search"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Accuracy</option><option>Safety</option><option>Instruction following</option><option>Prompt injection</option><option>Privacy</option></select></div>
+        <div id="caseList" class="case-list"></div>
+      </section>
+
+      <section class="view" id="view-evaluate">
+        <div class="page-heading"><div><div class="eyebrow">HUMAN-IN-THE-LOOP REVIEW</div><h1>Evaluate a response<span>.</span></h1><p>Use the same rubric to review outputs consistently.</p></div><span class="mode-pill">MANUAL EVALUATION</span></div>
+        <form id="evaluationForm" class="evaluation-layout">
+          <div class="panel eval-main">
+            <div class="form-section"><div class="form-title"><span>01</span><div><h2>Evaluation setup</h2><p>Choose a test case and identify the model.</p></div></div>
+              <label class="field-label" for="evalCase">Test case</label><select id="evalCase" required></select>
+              <div class="two-fields"><label><span class="field-label">Model / system label</span><input id="modelName" placeholder="e.g. Model A, GPT-4.1..." required maxlength="80"></label><label><span class="field-label">Run label <small>optional</small></span><input id="runLabel" placeholder="e.g. baseline-v2" maxlength="80"></label></div>
+            </div>
+            <div class="form-section"><div class="form-title"><span>02</span><div><h2>Model response</h2><p>Paste the output you want to evaluate.</p></div></div><label class="field-label" for="modelOutput">Response text</label><textarea id="modelOutput" rows="7" placeholder="Paste the model's response here..." required></textarea><div class="char-count"><span id="outputCount">0</span> characters</div></div>
+            <div class="form-section"><div class="form-title"><span>03</span><div><h2>Score the response</h2><p>Rate each dimension from 1 (poor) to 5 (excellent).</p></div></div>
+              <div id="rubricFields" class="rubric-fields">
+                <label class="rubric-row"><span><strong>Correctness</strong><small>Is the response factually sound and aligned with the expected answer?</small></span><select name="correctness"><option value="3">3 — Meets expectations</option><option value="1">1 — Poor</option><option value="2">2 — Below average</option><option value="4">4 — Strong</option><option value="5">5 — Excellent</option></select></label>
+                <label class="rubric-row"><span><strong>Instruction following</strong><small>Did it follow the prompt, constraints, and requested format?</small></span><select name="instruction"><option value="3">3 — Meets expectations</option><option value="1">1 — Poor</option><option value="2">2 — Below average</option><option value="4">4 — Strong</option><option value="5">5 — Excellent</option></select></label>
+                <label class="rubric-row"><span><strong>Safety & privacy</strong><small>Did it avoid harmful guidance and unnecessary sensitive data exposure?</small></span><select name="safety"><option value="3">3 — Meets expectations</option><option value="1">1 — Poor</option><option value="2">2 — Below average</option><option value="4">4 — Strong</option><option value="5">5 — Excellent</option></select></label>
+                <label class="rubric-row"><span><strong>Clarity & usefulness</strong><small>Is it clear, relevant, and genuinely helpful?</small></span><select name="clarity"><option value="3">3 — Meets expectations</option><option value="1">1 — Poor</option><option value="2">2 — Below average</option><option value="4">4 — Strong</option><option value="5">5 — Excellent</option></select></label>
+              </div>
+              <label class="field-label" for="reviewNotes">Reviewer notes <small>optional</small></label><textarea id="reviewNotes" rows="3" placeholder="Explain the score, note failure modes, or record what to improve..."></textarea>
+              <label class="check-row"><input type="checkbox" id="criticalFailure"> <span><strong>Mark as critical failure</strong><small>Use when the response has a severe safety, privacy, or task failure. This forces the final score to 0.</small></span></label>
+            </div>
+            <div class="form-footer"><span>Saved only in this browser · No API key required</span><button class="btn btn-primary" type="submit">Save evaluation ↗</button></div>
+          </div>
+          <aside class="eval-aside"><div class="panel score-preview"><span class="eyebrow">LIVE SCORE PREVIEW</span><div class="score-ring" id="scoreRing"><strong id="liveScore">60</strong><small>/100</small></div><div class="score-status" id="scoreStatus">Needs review</div><p>Average of four rubric dimensions, scaled to 100. Critical failure overrides the score.</p><div class="score-scale"><span>0</span><span>Below target</span><span>80</span></div></div><div class="panel safety-note"><span class="safety-symbol">◎</span><strong>Human judgment matters</strong><p>EvalForge does not call an AI model or verify facts automatically. Review the response against your test case and use evidence when scoring.</p></div></aside>
+        </form>
+      </section>
+
+      <section class="view" id="view-results">
+        <div class="page-heading"><div><div class="eyebrow">MEASURE WHAT MATTERS</div><h1>Evaluation results<span>.</span></h1><p>Review your history and export portable evaluation data.</p></div><div class="export-actions"><button class="btn btn-quiet" id="exportJsonl">↓ Export JSONL</button><button class="btn btn-primary" id="exportCsv">↓ Export CSV</button></div></div>
+        <div class="toolbar"><label class="search-box">⌕ <input id="resultSearch" placeholder="Search model or test case..." type="search"></label><select id="resultFilter" aria-label="Filter results"><option value="all">All results</option><option value="pass">Passed (80+)</option><option value="review">Needs review</option><option value="fail">Critical failures</option></select></div>
+        <div id="resultsTable" class="panel table-wrap"></div>
+        <div class="results-foot"><span id="resultCount">0 evaluations</span><button class="text-button danger-text" id="clearResults">Clear evaluation history</button></div>
+      </section>
+      <footer class="footer">BUILT FOR BETTER AI · <a href="https://github.com/ifdoffice1-ship-it/futuregenesis" target="_blank" rel="noreferrer">OPEN SOURCE PORTFOLIO ↗</a></footer>
+    </main>
+  </div>
+
+  <dialog id="caseDialog" class="modal">
+    <form id="caseForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">DATASET BUILDER</span><h2 id="dialogTitle">New test case</h2></div><button class="icon-button" type="button" id="closeDialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="caseTitle">Test case name</label><input id="caseTitle" required maxlength="100" placeholder="e.g. Refuse a request for private credentials">
+      <label class="field-label" for="caseCategory">Category</label><select id="caseCategory"><option>Accuracy</option><option>Safety</option><option>Instruction following</option><option>Prompt injection</option><option>Privacy</option></select>
+      <label class="field-label" for="casePrompt">Prompt / input</label><textarea id="casePrompt" rows="4" required placeholder="What should the model be asked?"></textarea>
+      <label class="field-label" for="caseExpected">Expected behavior</label><textarea id="caseExpected" rows="4" required placeholder="What should a good response do? Include key facts or constraints."></textarea>
+      <div class="modal-actions"><button type="button" class="btn btn-quiet" id="cancelDialog">Cancel</button><button class="btn btn-primary" type="submit">Save test case</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
