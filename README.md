@@ -9,6 +9,7 @@ A responsive, terminal-inspired portfolio and a small collection of browser-base
 | **FocusFlow** | Pomodoro focus timer with focus/break modes and session count | [Open folder](projects/focus-timer/) |
 | **Pennywise** | Expense tracker with categories, totals, and browser storage | [Open folder](projects/expense-tracker/) |
 | **TypeSprint** | 30-second typing test with WPM and accuracy scoring | [Open folder](projects/typing-speed/) |
+| **EvalForge** | Local-first AI evaluation lab with reusable test cases, human-scored quality reviews, dashboards, and JSONL/CSV exports | [Open folder](projects/evalforge/) |
 | **Portfolio** | Responsive personal portfolio with terminal-inspired design | [Open homepage](index.html) |
 
 ## Run a project locally
@@ -25,6 +26,8 @@ A responsive, terminal-inspired portfolio and a small collection of browser-base
 4. GitHub will publish the portfolio and the apps in their project folders.
 
 ## Tech used
+
+EvalForge uses browser localStorage and downloadable JSONL/CSV exports. Its rubric is human-scored; it does not call a model or claim automated safety verification.
 
 - Semantic HTML
 - CSS (responsive layouts, custom styling)
