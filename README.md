@@ -1,33 +1,41 @@
 # FutureGenesis — Pawan's Developer Portfolio
 
-A responsive, terminal-inspired personal portfolio built with plain HTML, CSS, and JavaScript.
+A responsive, terminal-inspired portfolio and a small collection of browser-based projects built with HTML, CSS, and vanilla JavaScript.
 
-**Live preview:** Enable GitHub Pages in the repository settings to publish this site.
+## Projects
 
-## What's inside
+| Project | What it does | Source |
+|---|---|---|
+| **FocusFlow** | Pomodoro focus timer with focus/break modes and session count | [Open folder](projects/focus-timer/) |
+| **Pennywise** | Expense tracker with categories, totals, and browser storage | [Open folder](projects/expense-tracker/) |
+| **TypeSprint** | 30-second typing test with WPM and accuracy scoring | [Open folder](projects/typing-speed/) |
+| **Portfolio** | Responsive personal portfolio with terminal-inspired design | [Open homepage](index.html) |
 
-- Dark developer aesthetic with green accents
-- Responsive layout for desktop and mobile
-- About, project showcase, and contact sections
-- Lightweight JavaScript for the current year
-- No frameworks or build tools required
+## Run a project locally
 
-## Run locally
-
-1. Download or clone this repository.
-2. Open `index.html` in your browser.
+1. Clone or download this repository.
+2. Open the chosen project's `index.html` in a modern browser.
+3. No build step or package installation is required.
 
 ## Publish with GitHub Pages
 
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Select **main** and **/(root)**, then save.
-4. GitHub will provide your public website URL after deployment.
+4. GitHub will publish the portfolio and the apps in their project folders.
 
-## Customize
+## Tech used
 
-Update the text and links in `index.html`. Change colors and layout in `style.css`.
+- Semantic HTML
+- CSS (responsive layouts, custom styling)
+- Vanilla JavaScript (DOM, timers, browser local storage)
+
+## Notes
+
+- Pennywise stores expense entries locally in the visitor's browser; it does not send them to a server.
+- FocusFlow and TypeSprint run entirely in the browser.
+- This is a learning portfolio. Features and projects will evolve over time.
 
 ---
 
-Built by Pawan while learning to create for the web.
+Built by Pawan — learning by making useful things.
